@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://impqdmubwm6x"]
+
+[ext_resource type="Texture2D" uid="uid://bu4crd3gru4wu" path="res://assets/sprites/ui/kenney/panel-border-001.png" id="1"]
+
+[resource]
+texture = ExtResource("1")
+texture_margin_left = 10.0
+texture_margin_top = 10.0
+texture_margin_right = 10.0
+texture_margin_bottom = 10.0

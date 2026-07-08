@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDataBomb" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://items_data/item_data_bomb.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bomb/bomb_f0.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+item_name = "Bomb"
+price = 8
+icon = ExtResource("2")

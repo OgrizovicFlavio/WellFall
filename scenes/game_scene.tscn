@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://c7s28gdpx3t2v"]
+
+[ext_resource type="Script" uid="uid://ctt4jw7sm4eva" path="res://scenes/managers/game_manager.gd" id="1_bw6k5"]
+[ext_resource type="Script" uid="uid://bgd3qj2w5rj0l" path="res://scenes/world/chunk_spawner.gd" id="2_y3j0m"]
+[ext_resource type="PackedScene" uid="uid://d0fofam2plbkr" path="res://scenes/player/player.tscn" id="3_rurhu"]
+[ext_resource type="PackedScene" uid="uid://cda4mc1jbp1d7" path="res://scenes/enemies/static_enemy/static_enemy.tscn" id="3_y3j0m"]
+[ext_resource type="PackedScene" uid="uid://bmylocfwu6xr4" path="res://scenes/enemies/patrol_enemy/patrol_enemy.tscn" id="4_b5spy"]
+[ext_resource type="PackedScene" uid="uid://h742jpkj7yhm" path="res://scenes/bullet/bullet.tscn" id="4_kk2rg"]
+[ext_resource type="Texture2D" uid="uid://deyj3sqwwecr6" path="res://assets/sprites/tiles/floor_1.png" id="5_utbpp"]
+[ext_resource type="PackedScene" uid="uid://di0hvre8rq4f7" path="res://scenes/hud/hud.tscn" id="6_rurhu"]
+[ext_resource type="Texture2D" uid="uid://dxwe4vd8a84hj" path="res://assets/sprites/tiles/floor_2.png" id="6_rvs2r"]
+[ext_resource type="Texture2D" uid="uid://bek8uqf1spvys" path="res://assets/sprites/tiles/floor_3.png" id="7_tqxxy"]
+[ext_resource type="Texture2D" uid="uid://dcjh36h3hthia" path="res://assets/sprites/tiles/floor_4.png" id="8_5ay1a"]
+[ext_resource type="Texture2D" uid="uid://b20yx4ksnm7c1" path="res://assets/sprites/tiles/wall_left.png" id="9_wallL"]
+[ext_resource type="Texture2D" uid="uid://7kcb3jjdkvus" path="res://assets/sprites/tiles/wall_right.png" id="10_wallR"]
+[ext_resource type="Texture2D" uid="uid://d3wu4svje5s2l" path="res://assets/sprites/tiles/wall_top_left.png" id="11_wallTL"]
+[ext_resource type="Texture2D" uid="uid://62s2ne82g6un" path="res://assets/sprites/tiles/wall_top_right.png" id="12_wallTR"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss/boss.tscn" id="13_boss"]
+[ext_resource type="SpriteFrames" path="res://resources/enemy_frames/tiny_zombie_idle.tres" id="14_zombie"]
+[ext_resource type="SpriteFrames" path="res://resources/enemy_frames/chort_idle.tres" id="15_chort"]
+[ext_resource type="SpriteFrames" path="res://resources/enemy_frames/masked_orc_idle.tres" id="16_orcidle"]
+[ext_resource type="SpriteFrames" path="res://resources/enemy_frames/goblin_run.tres" id="17_goblin"]
+[ext_resource type="SpriteFrames" path="res://resources/enemy_frames/skelet_run.tres" id="18_skelet"]
+[ext_resource type="SpriteFrames" path="res://resources/enemy_frames/orc_warrior_run.tres" id="19_orcwar"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/wall_enemy/wall_enemy.tscn" id="20_wallenemy"]
+[ext_resource type="SpriteFrames" path="res://resources/enemy_frames/swampy_crawl.tres" id="21_swampy"]
+[ext_resource type="SpriteFrames" path="res://resources/enemy_frames/muddy_crawl.tres" id="22_muddy"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/doors_leaf_closed.png" id="23_shopdoor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/doors_leaf_open.png" id="23b_shopdooropen"]
+[ext_resource type="PackedScene" path="res://scenes/ui/shop_scene/shop_scene.tscn" id="24_shopscene"]
+[ext_resource type="PackedScene" path="res://scenes/sword/sword_projectile.tscn" id="25_sword"]
+[ext_resource type="PackedScene" path="res://scenes/bomb/bomb.tscn" id="26_bomb"]
+[ext_resource type="PackedScene" path="res://scenes/effects/landing_dust.tscn" id="27_landingdust"]
+
+[node name="GameScene" type="Node2D" unique_id=1375865717]
+
+[node name="GameManager" type="Node" parent="." unique_id=683812906 node_paths=PackedStringArray("player", "hud", "chunk_spawner")]
+script = ExtResource("1_bw6k5")
+player = NodePath("../Player")
+hud = NodePath("../HUD")
+chunk_spawner = NodePath("../ChunkSpanwer")
+shop_scene = ExtResource("24_shopscene")
+
+[node name="ChunkSpanwer" type="Node2D" parent="." unique_id=339403949 node_paths=PackedStringArray("player")]
+position = Vector2(1, 0)
+script = ExtResource("2_y3j0m")
+player = NodePath("../Player")
+static_enemy_scene = ExtResource("3_y3j0m")
+patrol_enemy_scene = ExtResource("4_b5spy")
+wall_enemy_scene = ExtResource("20_wallenemy")
+boss_scene = ExtResource("13_boss")
+bioma_static_frames = Array[SpriteFrames]([ExtResource("14_zombie"), ExtResource("15_chort"), ExtResource("16_orcidle")])
+bioma_patrol_frames = Array[SpriteFrames]([ExtResource("17_goblin"), ExtResource("18_skelet"), ExtResource("19_orcwar")])
+bioma_wall_frames = Array[SpriteFrames]([null, ExtResource("21_swampy"), ExtResource("22_muddy")])
+bioma_tints = Array[Color]([Color(1, 1, 1, 1), Color(0.75, 0.85, 1, 1), Color(0.95, 0.7, 0.6, 1)])
+boss_arena_tint = Color(0.85, 0.45, 0.45, 1)
+floor_textures = Array[Texture2D]([ExtResource("5_utbpp"), ExtResource("6_rvs2r"), ExtResource("7_tqxxy"), ExtResource("8_5ay1a")])
+wall_left_texture = ExtResource("9_wallL")
+wall_right_texture = ExtResource("10_wallR")
+wall_top_left_texture = ExtResource("11_wallTL")
+wall_top_right_texture = ExtResource("12_wallTR")
+shop_door_texture = ExtResource("23_shopdoor")
+shop_door_open_texture = ExtResource("23b_shopdooropen")
+
+[node name="Player" parent="." unique_id=1178153052 instance=ExtResource("3_rurhu") node_paths=PackedStringArray("chunk_spawner")]
+position = Vector2(500, 150)
+bullet_scene = ExtResource("4_kk2rg")
+sword_scene = ExtResource("25_sword")
+bomb_scene = ExtResource("26_bomb")
+landing_dust_scene = ExtResource("27_landingdust")
+chunk_spawner = NodePath("../ChunkSpanwer")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1894244086]
+
+[node name="HUD" parent="." unique_id=1499009448 instance=ExtResource("6_rurhu")]

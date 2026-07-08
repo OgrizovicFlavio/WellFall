@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDataHeart" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://items_data/item_data_heart.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_heart_full.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+item_name = "Heart"
+price = 5
+icon = ExtResource("2")

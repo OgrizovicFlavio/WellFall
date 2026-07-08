@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" uid="uid://cdv4dexc7cprd" path="res://assets/sprites/characters/masked_orc_idle_anim_f0.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://cjb6ee0xrkpap" path="res://assets/sprites/characters/masked_orc_idle_anim_f1.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://btdfcb0nbc71j" path="res://assets/sprites/characters/masked_orc_idle_anim_f2.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://31d381cjloh7" path="res://assets/sprites/characters/masked_orc_idle_anim_f3.png" id="4"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}]

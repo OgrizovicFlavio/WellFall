@@ -1,0 +1,47 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3]
+
+[ext_resource type="Texture2D" uid="uid://fcr3iqqgcsng" path="res://assets/sprites/characters/big_demon_idle_anim_f0.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://ctfj6putu4gw1" path="res://assets/sprites/characters/big_demon_idle_anim_f1.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://ffbk37iikk7c" path="res://assets/sprites/characters/big_demon_idle_anim_f2.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://ewvowbcix5vj" path="res://assets/sprites/characters/big_demon_idle_anim_f3.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cduttmo887tch" path="res://assets/sprites/characters/big_demon_run_anim_f0.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://b7uyduhi1s2sy" path="res://assets/sprites/characters/big_demon_run_anim_f1.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://da3n4753gl8wg" path="res://assets/sprites/characters/big_demon_run_anim_f2.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://c0fqp5vhuycc0" path="res://assets/sprites/characters/big_demon_run_anim_f3.png" id="8"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8")
+}],
+"loop": true,
+"name": &"run",
+"speed": 12.0
+}]

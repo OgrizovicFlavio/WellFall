@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cda4mc1jbp1d7"]
+
+[ext_resource type="Script" uid="uid://dkyxwyl22xoa0" path="res://scenes/enemies/static_enemy/static_enemy.gd" id="1_18m5g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v1xq0"]
+custom_solver_bias = 1.0
+size = Vector2(22, 22)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3d0vd"]
+size = Vector2(24, 16)
+
+[node name="StaticEnemy" type="CharacterBody2D" unique_id=1548623359]
+collision_layer = 4
+script = ExtResource("1_18m5g")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1485829515]
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=772841550]
+shape = SubResource("RectangleShape2D_v1xq0")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1967926084]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1542169104]
+position = Vector2(0, 5)
+shape = SubResource("RectangleShape2D_3d0vd")
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

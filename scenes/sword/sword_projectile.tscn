@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/sword/sword_projectile.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/weapons/weapon_red_gem_sword.png" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/effects/impact_spark.tscn" id="3_impact"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 8.0
+
+[node name="SwordProjectile" type="Area2D"]
+collision_layer = 8
+collision_mask = 5
+script = ExtResource("1")
+impact_effect_scene = ExtResource("3_impact")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("2")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

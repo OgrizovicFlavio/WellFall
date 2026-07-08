@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://ch5ejdfku136b"]
+
+[ext_resource type="Script" uid="uid://epg8p38tq1yx" path="res://scenes/ui/splash_screen/splash_screen.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cpputeummg61m" path="res://assets/sprites/ui/kenney/divider-001.png" id="2_divider"]
+
+[node name="SplashScreen" type="Control" unique_id=1958928803]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1414412188]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.05, 0.07, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1193573868]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TitleRow" type="HBoxContainer" parent="CenterContainer" unique_id=573360240]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="DividerLeft" type="TextureRect" parent="CenterContainer/TitleRow" unique_id=855528940]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_divider")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="CenterContainer/TitleRow" unique_id=1903455944]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 56
+text = "WELLFALL"
+
+[node name="DividerRight" type="TextureRect" parent="CenterContainer/TitleRow" unique_id=1788325463]
+custom_minimum_size = Vector2(180, 40)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_divider")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true

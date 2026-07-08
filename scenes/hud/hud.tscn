@@ -1,0 +1,182 @@
+[gd_scene load_steps=12 format=3 uid="uid://di0hvre8rq4f7"]
+
+[ext_resource type="Script" uid="uid://bns5lluc78f3a" path="res://scenes/hud/hud.gd" id="1_48c2t"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_heart_full.png" id="2_heartfull"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_heart_empty.png" id="3_heartempty"]
+[ext_resource type="Texture2D" path="res://assets/sprites/weapons/weapon_arrow.png" id="4_arrow"]
+[ext_resource type="Texture2D" path="res://assets/sprites/weapons/weapon_red_gem_sword.png" id="6_sword"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bomb/bomb_f0.png" id="6b_bomb"]
+[ext_resource type="Script" path="res://scenes/ui/coin_icon.gd" id="7_coinscript"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/coin_anim_f0.png" id="8_coin0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/coin_anim_f1.png" id="9_coin1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/coin_anim_f2.png" id="10_coin2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/coin_anim_f3.png" id="11_coin3"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1499009448]
+script = ExtResource("1_48c2t")
+heart_full_texture = ExtResource("2_heartfull")
+heart_empty_texture = ExtResource("3_heartempty")
+
+[node name="MarginLeft" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 240.0
+offset_bottom = 190.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginLeft"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeartsGrid" type="GridContainer" parent="MarginLeft/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+columns = 5
+
+[node name="AmmoRow" type="HBoxContainer" parent="MarginLeft/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Ammo1" type="TextureRect" parent="MarginLeft/VBoxContainer/AmmoRow"]
+custom_minimum_size = Vector2(14, 42)
+layout_mode = 2
+texture = ExtResource("4_arrow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ammo2" type="TextureRect" parent="MarginLeft/VBoxContainer/AmmoRow"]
+custom_minimum_size = Vector2(14, 42)
+layout_mode = 2
+texture = ExtResource("4_arrow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ammo3" type="TextureRect" parent="MarginLeft/VBoxContainer/AmmoRow"]
+custom_minimum_size = Vector2(14, 42)
+layout_mode = 2
+texture = ExtResource("4_arrow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ammo4" type="TextureRect" parent="MarginLeft/VBoxContainer/AmmoRow"]
+custom_minimum_size = Vector2(14, 42)
+layout_mode = 2
+texture = ExtResource("4_arrow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Ammo5" type="TextureRect" parent="MarginLeft/VBoxContainer/AmmoRow"]
+custom_minimum_size = Vector2(14, 42)
+layout_mode = 2
+texture = ExtResource("4_arrow")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="SwordRow" type="HBoxContainer" parent="MarginLeft/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Sword1" type="TextureRect" parent="MarginLeft/VBoxContainer/SwordRow"]
+custom_minimum_size = Vector2(20, 42)
+layout_mode = 2
+texture = ExtResource("6_sword")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Sword2" type="TextureRect" parent="MarginLeft/VBoxContainer/SwordRow"]
+custom_minimum_size = Vector2(20, 42)
+layout_mode = 2
+texture = ExtResource("6_sword")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BombRow" type="HBoxContainer" parent="MarginLeft/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="MarginLeft/VBoxContainer/BombRow"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+texture = ExtResource("6b_bomb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelBombStock" type="Label" parent="MarginLeft/VBoxContainer/BombRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "x0"
+
+[node name="MarginRight" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+grow_horizontal = 0
+offset_left = -156.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 110.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginRight"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 0
+
+[node name="LabelDepth" type="Label" parent="MarginRight/VBoxContainer"]
+layout_mode = 2
+horizontal_alignment = 2
+theme_override_font_sizes/font_size = 20
+text = "DEPTH: 0m"
+
+[node name="GoldRow" type="HBoxContainer" parent="MarginRight/VBoxContainer"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 6
+
+[node name="CoinIcon" type="TextureRect" parent="MarginRight/VBoxContainer/GoldRow"]
+custom_minimum_size = Vector2(16, 18)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("7_coinscript")
+frames = Array[Texture2D]([ExtResource("8_coin0"), ExtResource("9_coin1"), ExtResource("10_coin2"), ExtResource("11_coin3")])
+
+[node name="LabelGold" type="Label" parent="MarginRight/VBoxContainer/GoldRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "0"
+
+[node name="LabelLevel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+offset_left = -80.0
+offset_top = 16.0
+offset_right = 80.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+text = "LEVEL 1"
+
+[node name="LabelCombo" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+offset_left = -100.0
+offset_top = 56.0
+offset_right = 100.0
+offset_bottom = 88.0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+horizontal_alignment = 1
+visible = false
+text = "COMBO x0"

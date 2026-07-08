@@ -1,0 +1,289 @@
+[gd_scene load_steps=22 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/shop_scene/shop_scene.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/ui/button_hover_fx.gd" id="2"]
+[ext_resource type="StyleBoxTexture" path="res://resources/ui/button_style_normal.tres" id="3"]
+[ext_resource type="StyleBoxTexture" path="res://resources/ui/button_style_pressed.tres" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/ui_heart_full.png" id="5_heart"]
+[ext_resource type="Texture2D" path="res://assets/sprites/weapons/weapon_red_gem_sword.png" id="6_sword"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/floor_1.png" id="7_floor"]
+[ext_resource type="Texture2D" path="res://assets/sprites/tiles/wall_right.png" id="8_wall"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/wall_banner_red.png" id="9_bannerred"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/wall_banner_blue.png" id="10_bannerblue"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/wall_banner_green.png" id="11_bannergreen"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/wall_banner_yellow.png" id="12_banneryellow"]
+[ext_resource type="Script" path="res://scenes/ui/coin_icon.gd" id="13_coinscript"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/coin_anim_f0.png" id="14_coin0"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/coin_anim_f1.png" id="15_coin1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/coin_anim_f2.png" id="16_coin2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/coin_anim_f3.png" id="17_coin3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/bomb/bomb_f0.png" id="18_bomb"]
+[ext_resource type="Resource" path="res://items_data/heart.tres" id="19_heartdata"]
+[ext_resource type="Resource" path="res://items_data/sword.tres" id="20_sworddata"]
+[ext_resource type="Resource" path="res://items_data/bomb.tres" id="21_bombdata"]
+
+[node name="ShopScene" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1")
+floor_texture = ExtResource("7_floor")
+wall_texture = ExtResource("8_wall")
+banner_textures = Array[Texture2D]([ExtResource("9_bannerred"), ExtResource("10_bannerblue"), ExtResource("11_bannergreen"), ExtResource("12_banneryellow")])
+heart_item = ExtResource("19_heartdata")
+sword_item = ExtResource("20_sworddata")
+bomb_item = ExtResource("21_bombdata")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Control" parent="Root/CenterContainer"]
+custom_minimum_size = Vector2(576, 480)
+layout_mode = 2
+clip_contents = true
+
+[node name="Backdrop" type="Node2D" parent="Root/CenterContainer/Panel"]
+
+[node name="Margin" type="MarginContainer" parent="Root/CenterContainer/Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 44
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/CenterContainer/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Root/CenterContainer/Panel/Margin/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+horizontal_alignment = 1
+text = "SHOP"
+
+[node name="CenterContainer" type="CenterContainer" parent="Root/CenterContainer/Panel/Margin/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ItemsRow" type="HBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="HeartCard" type="VBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/ItemsRow"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/ItemsRow/HeartCard"]
+custom_minimum_size = Vector2(26, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("5_heart")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PriceRow" type="HBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/ItemsRow/HeartCard"]
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="LabelPrice" type="Label" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/ItemsRow/HeartCard/PriceRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "5"
+
+[node name="CoinIcon" type="TextureRect" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/ItemsRow/HeartCard/PriceRow"]
+custom_minimum_size = Vector2(16, 18)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("13_coinscript")
+frames = Array[Texture2D]([ExtResource("14_coin0"), ExtResource("15_coin1"), ExtResource("16_coin2"), ExtResource("17_coin3")])
+
+[node name="ButtonBuyHeart" type="Button" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/ItemsRow/HeartCard"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = ExtResource("3")
+theme_override_styles/hover = ExtResource("3")
+theme_override_styles/pressed = ExtResource("4")
+theme_override_styles/focus = ExtResource("3")
+theme_override_styles/disabled = ExtResource("4")
+text = "BUY"
+script = ExtResource("2")
+
+[node name="SwordCard" type="VBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/ItemsRow"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/ItemsRow/SwordCard"]
+custom_minimum_size = Vector2(40, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("6_sword")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PriceRow" type="HBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/ItemsRow/SwordCard"]
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="LabelPrice" type="Label" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/ItemsRow/SwordCard/PriceRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "20"
+
+[node name="CoinIcon" type="TextureRect" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/ItemsRow/SwordCard/PriceRow"]
+custom_minimum_size = Vector2(16, 18)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("13_coinscript")
+frames = Array[Texture2D]([ExtResource("14_coin0"), ExtResource("15_coin1"), ExtResource("16_coin2"), ExtResource("17_coin3")])
+
+[node name="ButtonBuySword" type="Button" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/ItemsRow/SwordCard"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = ExtResource("3")
+theme_override_styles/hover = ExtResource("3")
+theme_override_styles/pressed = ExtResource("4")
+theme_override_styles/focus = ExtResource("3")
+theme_override_styles/disabled = ExtResource("4")
+text = "BUY"
+script = ExtResource("2")
+
+[node name="BombCard" type="VBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/ItemsRow"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/ItemsRow/BombCard"]
+custom_minimum_size = Vector2(44, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("18_bomb")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PriceRow" type="HBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/ItemsRow/BombCard"]
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+theme_override_constants/separation = 4
+
+[node name="LabelPrice" type="Label" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/ItemsRow/BombCard/PriceRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "8"
+
+[node name="CoinIcon" type="TextureRect" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/ItemsRow/BombCard/PriceRow"]
+custom_minimum_size = Vector2(16, 18)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("13_coinscript")
+frames = Array[Texture2D]([ExtResource("14_coin0"), ExtResource("15_coin1"), ExtResource("16_coin2"), ExtResource("17_coin3")])
+
+[node name="ButtonBuyBomb" type="Button" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/ItemsRow/BombCard"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = ExtResource("3")
+theme_override_styles/hover = ExtResource("3")
+theme_override_styles/pressed = ExtResource("4")
+theme_override_styles/focus = ExtResource("3")
+theme_override_styles/disabled = ExtResource("4")
+text = "BUY"
+script = ExtResource("2")
+
+[node name="GoldRow" type="HBoxContainer" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="CoinIcon" type="TextureRect" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/GoldRow"]
+custom_minimum_size = Vector2(16, 18)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("13_coinscript")
+frames = Array[Texture2D]([ExtResource("14_coin0"), ExtResource("15_coin1"), ExtResource("16_coin2"), ExtResource("17_coin3")])
+
+[node name="LabelGold" type="Label" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer/GoldRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "0"
+
+[node name="ButtonLeave" type="Button" parent="Root/CenterContainer/Panel/Margin/VBoxContainer/CenterContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 56)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = ExtResource("3")
+theme_override_styles/hover = ExtResource("3")
+theme_override_styles/pressed = ExtResource("4")
+theme_override_styles/focus = ExtResource("3")
+text = "LEAVE"
+script = ExtResource("2")
