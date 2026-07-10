@@ -1,7 +1,5 @@
 extends CanvasLayer
 
-# HUD
-
 @export var heart_full_texture: Texture2D
 @export var heart_empty_texture: Texture2D
 
@@ -48,17 +46,11 @@ func _update_ammo(new_ammo: int) -> void:
 		ammo_icons[i].visible = i < new_ammo
 
 
-# CORAZONES
-# La cantidad puede crecer en la run si se compra un corazón estando
-# con vida llena, así que la fila se arma en tiempo de ejecución en vez
-# de venir fija en la escena. Es un GridContainer de 5 columnas: al
-# pasar de 5 corazones envuelve solo a una segunda fila, sin código extra.
-
+# Los corazones pueden crecer en la run, así que la fila se arma en runtime.
+# GridContainer de 5 columnas: al pasar de 5 envuelve solo a una segunda fila.
 func _rebuild_hearts(max_health: int) -> void:
-	# free() en vez de queue_free(): si no, durante este mismo frame
-	# get_children() devuelve los corazones viejos Y los nuevos a la
-	# vez, y _update_health() (que se llama justo después) termina
-	# pintando los índices equivocados.
+	# free() y no queue_free(): si no, este frame get_children() devuelve
+	# los viejos y los nuevos a la vez, y _update_health() pinta mal.
 	for child in hearts_grid.get_children():
 		child.free()
 
@@ -77,9 +69,7 @@ func _update_health(new_health: int) -> void:
 		children[i].texture = heart_full_texture if i < new_health else heart_empty_texture
 
 
-# ESPADA
 # Oculta hasta la primera compra.
-
 func _update_sword_charges(new_charges: int) -> void:
 	if not sword_row.visible:
 		sword_row.visible = true
@@ -88,8 +78,6 @@ func _update_sword_charges(new_charges: int) -> void:
 	for i in children.size():
 		children[i].visible = i < new_charges
 
-
-# BOMBA
 
 func _update_bomb_stock(new_stock: int) -> void:
 	if not bomb_row.visible:
@@ -110,10 +98,7 @@ func _update_level(level_label: String) -> void:
 	label_level.text = level_label
 
 
-# COMBO
-# Solo se muestra mientras hay un combo activo,
-# y hace un pequeño rebote de escala.
-
+# Solo visible con combo activo; hace un pequeño rebote de escala.
 func _update_combo(new_combo: int) -> void:
 	label_combo.visible = new_combo > 0
 	if new_combo <= 0:

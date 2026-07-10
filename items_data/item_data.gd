@@ -1,8 +1,7 @@
 extends Resource
 class_name ItemData
 
-# Clase base para los ítems.
-# Sobreescribe apply()/is_available().
+# Clase base de los ítems. Las subclases sobreescriben apply()/is_available().
 
 @export var item_name: String = ""
 @export var price: int = 0
@@ -11,7 +10,6 @@ class_name ItemData
 func apply(_player: CharacterBody2D) -> void:
 	pass
 
-# Por defecto siempre se puede comprar (corazón y bomba).
-# La espada sobreescribe para bloquear la recompra.
+# Por defecto siempre comprable (corazón y bomba). La espada lo sobreescribe.
 func is_available(_player: CharacterBody2D) -> bool:
 	return true

@@ -1,11 +1,7 @@
 extends Area2D
 
-# =============================================================
-# COIN
-# Al morir un enemigo se instancian varias de estas en su posición.
-# Quedan quietas ahí mismo, girando, esperando a que el jugador
-# las toque.
-# =============================================================
+# Se instancian varias al morir un enemigo, en su posición. Quedan
+# girando ahí hasta que el jugador las toca.
 
 const GOLD_VALUE := 1
 

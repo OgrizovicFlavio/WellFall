@@ -1,13 +1,9 @@
-# Hereda de enemy_base.gd: gravedad, take_damage() y die().
 extends "res://scenes/enemies/enemy_base.gd"
 
-# PATROL ENEMY
-# Se mueve horizontalmente a velocidad constante.
-# Invierte dirección cuando detecta una pared (WallDetector)
-# o cuando detecta que no hay suelo adelante (EdgeDetector).
+# Se mueve horizontal a velocidad constante. Invierte al detectar una
+# pared (WallDetector) o el borde de una plataforma (EdgeDetector).
 
-# Patrol_Speed - deffault. ChunkSpawner sobreescribe este valor según el bioma (más lento
-# al principio, más rápido cerca del final)
+## Default; el ChunkSpawner lo sobreescribe según el bioma.
 @export var patrol_speed: float = 100.0
 var direction: float = 1.0
 
@@ -29,9 +25,6 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	super(delta)
 
-	# Condiciones para invertir dirección:
-	# 1. Hay una pared adelante en la dirección actual.
-	# 2. No hay suelo adelante en la dirección actual (borde de plataforma).
 	var hit_wall_right: bool = wall_right.is_colliding() and direction > 0.0
 	var hit_wall_left: bool  = wall_left.is_colliding()  and direction < 0.0
 	var no_floor_right: bool = not edge_right.is_colliding() and direction > 0.0

@@ -1,8 +1,7 @@
 extends Node
 
-## Volumen general persistido entre partidas. Se aplica acá en vez de
-## en cada escena de menú para que quede seteado apenas arranca el
-## juego, aunque el jugador nunca abra Opciones en esta sesión.
+## Volumen general persistido entre partidas. Se aplica acá al arrancar
+## el juego, aunque el jugador nunca abra Opciones en esta sesión.
 const SETTINGS_PATH := "user://settings.cfg"
 const MASTER_BUS := "Master"
 const MUSIC_BUS := "Music"

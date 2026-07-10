@@ -1,8 +1,7 @@
 extends CharacterBody2D
 
-# BOMBA
-# Se suelta en la posición del jugador y cae con
-# gravedad si no hay piso debajo. FUSE_TIME se activa desde que se suelta.
+# Se suelta en la posición del jugador y cae con gravedad. La mecha
+# corre desde que se suelta; al explotar hace daño en área.
 
 const GRAVITY := 500.0
 

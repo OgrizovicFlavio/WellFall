@@ -1,15 +1,12 @@
 extends Button
 
-## Sin sonido ni sprite de hover propio, el único feedback de que un
-## botón está "vivo" es este rebote de escala al pasar el mouse, más
-## un achique al presionar (además del tinte que ya pone el StyleBox
-## de pressed) — refuerza la sensación de "se hunde y vuelve".
+## Feedback de botón "vivo": rebote de escala al pasar el mouse y achique
+## al presionar, que refuerza la sensación de "se hunde y vuelve".
 const HOVER_SCALE := Vector2(1.06, 1.06)
 const PRESS_SCALE := Vector2(0.95, 0.95)
 const TWEEN_TIME := 0.12
 
-## Para saber a qué escala volver al soltar: si el mouse se fue
-## mientras estaba presionado, vuelve a 1.0 en vez de a HOVER_SCALE.
+## Para saber a qué escala volver al soltar (1.0 si el mouse ya se fue).
 var _is_hovering: bool = false
 
 

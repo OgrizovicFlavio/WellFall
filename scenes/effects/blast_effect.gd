@@ -1,6 +1,5 @@
 extends Node2D
 
-# CÍRCULO DE EXPLOSIÓN
 # Dibuja el radio real de daño de la bomba.
 
 var radius: float = 90.0

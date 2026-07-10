@@ -1,18 +1,12 @@
 extends Node
 
-# =============================================================
-# MUSIC PLAYER
-# Un solo AudioStreamPlayer ruteado al bus "Music" (separado de
-# Master, así Settings puede regular la música sin tocar el resto
-# del audio). Cada pantalla pide la pista que le corresponde con
-# play_X(); si ya está sonando esa misma pista no la reinicia,
-# para que splash -> main menu (que comparten track) no corte
-# el loop al cambiar de escena.
-# =============================================================
+# Un solo AudioStreamPlayer ruteado al bus "Music" (separado de Master,
+# así Settings regula la música sin tocar el resto del audio). Cada
+# pantalla pide su pista con play_X(); si ya está sonando no la reinicia,
+# para que splash -> main menu (mismo track) no corte el loop.
 
-# var, no const: necesitamos mutar .loop en _ready() más abajo, y
-# GDScript no permite asignar una propiedad sobre un objeto const
-# (marca "cannot assign to constant" aunque no se reasigna el const en sí).
+# var, no const: necesitamos mutar .loop en _ready(), y GDScript no
+# permite asignar una propiedad sobre un objeto const.
 var MENU_MUSIC := preload("res://assets/audio/music/electromagnetic_waves.mp3")
 var GAMEPLAY_MUSIC := preload("res://assets/audio/music/reclaimed.mp3")
 var DEFEAT_MUSIC := preload("res://assets/audio/music/sealed.wav")
@@ -24,14 +18,10 @@ var _player: AudioStreamPlayer
 
 
 func _ready() -> void:
-	# Sin esto, la música se corta al pausar el juego (get_tree().paused = true
-	# al entrar a la tienda) — todo nodo con process_mode default se frena
-	# junto con el resto del árbol cuando se pausa.
+	# Sin esto la música se corta al pausar el juego (al entrar a la tienda).
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
-	# AudioStreamMP3 tiene loop propio; el .wav lo configuramos por
-	# import (ver sealed.wav.import) porque loopear un WAV a mano
-	# requiere calcular los frames de loop_begin/loop_end.
+	# El .wav loopea por import (sealed.wav.import); los mp3 por código.
 	MENU_MUSIC.loop = true
 	GAMEPLAY_MUSIC.loop = true
 	VICTORY_MUSIC.loop = true

@@ -1,20 +1,15 @@
 extends Area2D
 
-# =============================================================
-# ESPADA (proyectil horizontal)
-# Misma idea que bullet.gd pero viaja en X en vez de en Y: es lo
-# que tira player.gd al usar la espada comprada en la tienda.
-# =============================================================
+# Como bullet.gd pero viaja en X: es lo que tira player.gd con la espada.
 
 const SPEED := 500.0
 
 @export var impact_effect_scene: PackedScene
 
-## 1.0 = derecha, -1.0 = izquierda. Lo asigna player.gd al instanciar.
+## 1.0 derecha, -1.0 izquierda. Lo asigna player.gd al instanciar.
 var direction: float = 1.0
 
-## Lo asigna player.gd al instanciar, según el bioma actual — mismo
-## motivo que en bullet.gd.
+## Lo asigna player.gd según el bioma actual (como en bullet.gd).
 var impact_tint: Color = Color.WHITE
 
 

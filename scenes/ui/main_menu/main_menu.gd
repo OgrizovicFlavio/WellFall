@@ -6,7 +6,7 @@ extends Control
 
 
 func _ready() -> void:
-	# No reinicia el loop si ya viene sonando desde el splash — mismo track.
+	# No reinicia el loop si ya viene sonando desde el splash (mismo track).
 	MusicPlayer.play_menu()
 
 	button_play.pressed.connect(func(): SceneTransition.fade_to("res://scenes/game_scene.tscn"))

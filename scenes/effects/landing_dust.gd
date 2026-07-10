@@ -1,7 +1,6 @@
 extends Node2D
 
-# POLVO DE ATERRIZAJE
-# Dos emisores (izquierda y derecha)
+# Polvo de aterrizaje: dos emisores (izquierda y derecha).
 
 @onready var left: GPUParticles2D = $Left
 @onready var right: GPUParticles2D = $Right

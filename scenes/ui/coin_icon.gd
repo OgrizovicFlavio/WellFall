@@ -1,13 +1,7 @@
 extends TextureRect
 
-# =============================================================
-# ÍCONO DE MONEDA ANIMADO (HUD y tienda)
-# Reemplaza a un AnimatedTexture armado a mano que a veces se
-# mostraba como un cuadrado blanco en vez de la moneda. Esto es
-# más simple y más fácil de confirmar que funciona: solo cambia
-# la textura del TextureRect en un timer, sin depender de un
-# formato de recurso que nunca llegamos a ver renderizado.
-# =============================================================
+# Ícono de moneda animado (HUD y tienda): cambia la textura del
+# TextureRect en un timer, cuadro a cuadro.
 
 @export var frames: Array[Texture2D] = []
 @export var frames_per_second: float = 8.0

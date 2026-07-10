@@ -1,8 +1,7 @@
 extends CanvasLayer
 
 # El panel mide 576x480 (18x15 tiles de 32px, sin resto) para que el
-# piso/pared tileados calcen exacto en los bordes, igual que hace
-# ChunkSpawner con el pozo.
+# piso/pared tileados calcen exacto en los bordes, como el pozo.
 const PANEL_SIZE := Vector2(576.0, 480.0)
 const TILE_SIZE := 32
 
@@ -10,10 +9,8 @@ const TILE_SIZE := 32
 @export var wall_texture: Texture2D
 @export var banner_textures: Array[Texture2D] = []
 
-## Datos de cada ítem (precio, ícono, y qué hace al comprarse) asignados
-## acá en el Inspector — ver items_data/*.tres. Reemplaza los consts de
-## precio + las funciones _on_buy_X hardcodeadas de antes: ahora todo
-## pasa por el mismo _on_buy() genérico, llamando a item.apply(player).
+## Datos de cada ítem (precio, ícono, qué hace al comprarse) asignados en
+## el Inspector. Todo pasa por el mismo _on_buy() genérico → item.apply().
 @export var heart_item: ItemData
 @export var sword_item: ItemData
 @export var bomb_item: ItemData
@@ -42,16 +39,13 @@ var game_manager: Node
 
 
 func _ready() -> void:
-	# Sin esto, los botones no reciben clicks: el juego está pausado
-	# y todo lo demás en el árbol deja de procesar input.
+	# Sin esto los botones no reciben clicks: el juego está pausado.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_build_backdrop()
 	_populate_item_cards()
 
 
-## Vuelca los datos de cada ItemData en su card (ícono + precio) — antes
-## esto estaba baked a mano en el .tscn (texturas fijas, texto "5"/"20"/"8"),
-# ahora sale del Resource asignado en el Inspector.
+## Vuelca los datos de cada ItemData en su card (ícono + precio).
 func _populate_item_cards() -> void:
 	icon_heart.texture = heart_item.icon
 	label_price_heart.text = str(heart_item.price)
@@ -81,9 +75,8 @@ func _update_gold_label(new_gold: int) -> void:
 	label_gold.text = str(new_gold)
 
 
-## Genérico para los tres ítems: la única diferencia entre comprar un
-## corazón, una espada o una bomba es qué hace item.apply() — el resto
-## (chequear disponibilidad, cobrar el oro) es siempre lo mismo.
+## Genérico para los tres ítems: la única diferencia es qué hace
+## item.apply(); chequear disponibilidad y cobrar es siempre igual.
 func _on_buy(item: ItemData, button: Button) -> void:
 	if not item.is_available(player):
 		return
@@ -92,9 +85,8 @@ func _on_buy(item: ItemData, button: Button) -> void:
 		_update_item_button(item, button)
 
 
-## Solo la espada queda deshabilitada tras comprarse (is_available()
-## pasa a false una vez player.has_sword) — corazón/bomba son repetibles
-## y is_available() siempre da true, así que nunca entran acá.
+## Solo la espada queda deshabilitada tras comprarse; corazón y bomba son
+## repetibles (is_available() siempre da true).
 func _update_item_button(item: ItemData, button: Button) -> void:
 	if not item.is_available(player):
 		button.text = "OWNED"
@@ -106,15 +98,9 @@ func _on_leave() -> void:
 	queue_free()
 
 
-# =============================================================
-# FONDO DE LA SALA
-# Piso tileado con un marco de pared en los cuatro bordes, y un
-# banderín de cada color exactamente sobre cada esquina del marco
-# (misma técnica de tileo a mano que usa ChunkSpawner para el pozo:
-# TextureRect + stretch_mode TILE no permite escalar el tile al
-# repetirlo, por eso se arma con Sprite2D a escala 2x).
-# =============================================================
-
+# Fondo de la sala: piso tileado con marco de pared y un banderín por
+# esquina. Sprite2D a escala 2x (TextureRect + TILE no permite escalar
+# el tile al repetirlo), misma técnica que el pozo.
 func _build_backdrop() -> void:
 	var cols := int(PANEL_SIZE.x / TILE_SIZE)
 	var rows := int(PANEL_SIZE.y / TILE_SIZE)

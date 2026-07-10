@@ -1,36 +1,29 @@
 extends Node
 
-# Canal global para eventos que varios sistemas necesitan escuchar
-# sin conocerse entre sí (el Player no tiene referencia directa a las
-# balas ni a los enemigos que spawnea el ChunkSpawner).
+# Canal global de eventos para sistemas que no se conocen entre sí:
+# el Player no tiene referencia directa a las balas ni a los enemigos
+# que spawnea el ChunkSpawner. Las señales solo se emiten/conectan desde
+# otros scripts, por eso el analizador las marca como "no usadas".
 
-## Se emite cuando muere cualquier enemigo, sin importar si fue por
-## stomp o por bala. El Player la usa para la cadena de combo.
-## Solo se conecta/emite desde otros scripts, nunca desde este archivo,
-## por eso el analizador la marca como "no usada" sin estarlo.
+## Muerte de cualquier enemigo (por stomp o por bala). El Player la usa
+## para la cadena de combo.
 @warning_ignore("unused_signal")
 signal enemy_defeated
 
-## Se emite cuando muere el enemigo final. El GameManager la usa
-## para disparar la condición de victoria.
+## Muerte del enemigo final. El GameManager dispara con esto la victoria.
 @warning_ignore("unused_signal")
 signal boss_defeated
 
-## Se emite en cada golpe que le hace daño real al jefe y no lo mata
-## (el golpe final ya dispara enemy_defeated por su cuenta). Sin esto,
-## el combo queda completamente parado durante toda la pelea salvo
-## por el último golpe — el jefe tiene demasiada vida como para que
-## solo la muerte cuente. El stomp en la cabeza no la dispara porque
-## no pasa por take_damage() para el jefe (0 de daño a propósito).
+## Golpe que hiere al jefe sin matarlo. Sin esto el combo quedaría parado
+## toda la pelea salvo por el golpe final (el jefe tiene demasiada vida).
 @warning_ignore("unused_signal")
 signal boss_hit
 
-## Se emite cuando el jugador toca una moneda. El GameManager la usa
-## para llevar la cuenta del oro (gastable en la tienda).
+## El jugador tocó una moneda. El GameManager lleva la cuenta del oro.
 @warning_ignore("unused_signal")
 signal coin_collected(amount: int)
 
-## Se emite cuando el jugador entra a la puerta de la tienda. El
-## GameManager la usa para pausar el juego y abrir la escena de tienda.
+## El jugador entró a la puerta de la tienda. El GameManager pausa el
+## juego y abre la escena de tienda.
 @warning_ignore("unused_signal")
 signal shop_entered
